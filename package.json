@@ -1,0 +1,18 @@
+{
+  "name": "flowpilot-ai",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@flowpilot/api run dev",
+    "dev:web": "npm --workspace=@flowpilot/web run dev",
+    "build": "npm --workspace=@flowpilot/shared run build && npm --workspace=@flowpilot/api run build && npm --workspace=@flowpilot/web run build",
+    "typecheck": "npm --workspace=@flowpilot/shared run typecheck && npm --workspace=@flowpilot/api run typecheck && npm --workspace=@flowpilot/web run typecheck",
+    "test": "npm --workspace=@flowpilot/shared run test && npm --workspace=@flowpilot/api run test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

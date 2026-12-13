@@ -1,0 +1,18 @@
+name: Cron Triggers & Free-Tier Keepalive
+
+on:
+  schedule:
+    # Runs every 12 hours to trigger scheduled workflows and prevent 7-day Supabase pause
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Nodus Cron Tick
+        if: ${{ secrets.NODUS_API_URL != '' }}
+        run: |
+          curl -sS -X POST "${{ secrets.NODUS_API_URL }}/api/cron/tick" \
+            -H "x-cron-secret: ${{ secrets.CRON_SHARED_SECRET }}" \
+            -H "Content-Type: application/json"
