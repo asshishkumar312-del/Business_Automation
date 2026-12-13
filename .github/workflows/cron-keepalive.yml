@@ -11,8 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Nodus Cron Tick
-        if: ${{ secrets.NODUS_API_URL != '' }}
+        env:
+          NODUS_API_URL: ${{ secrets.NODUS_API_URL }}
+          CRON_SHARED_SECRET: ${{ secrets.CRON_SHARED_SECRET }}
         run: |
-          curl -sS -X POST "${{ secrets.NODUS_API_URL }}/api/cron/tick" \
-            -H "x-cron-secret: ${{ secrets.CRON_SHARED_SECRET }}" \
-            -H "Content-Type: application/json"
+          if [ -z "$NODUS_API_URL" ]; then
+            echo "NODUS_API_URL secret is not set; skipping."
+            exit 0
+          fi
+          curl --fail-with-body -sS --max-time 90 -X POST "${NODUS_API_URL%/}/api/cron/tick" \
+            -H "x-cron-secret: ${CRON_SHARED_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d '{}'
